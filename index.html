@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khalis Dairy Shop</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #fafafa;
+            color: var(--dark);
+        }
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-container img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        .hero {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('milk.jpg') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+        }
+        .info-bar {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .product-name {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .order-btn {
+            display: inline-block;
+            background-color: #25d366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .order-btn:hover {
+            background-color: #128c7e;
+        }
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .admin-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" onerror="this.src='https://placehold.co/150x150?text=Logo+Lagayein'">
+            <h2 style="color: var(--primary);">Khalis Dairy</h2>
+        </div>
+        <div>
+            <a href="admin.html" style="text-decoration: none; color: var(--secondary); font-weight: bold;">Admin Login</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1 id="shopNameDisplay">Khalis Dairy Shop</h1>
+        <p>100% Khalis, Fresh aur Sehat Mand</p>
+    </div>
+
+    <div class="info-bar">
+        📢 <span id="timingDisplay">Shop Timings: Subah 6:00 baje se Raat 10:00 baje tak</span>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Humari Taaza Products</h2>
+        <div class="products-grid">
+            <!-- Milk Card -->
+            <div class="product-card">
+                <div class="product-icon">🥛</div>
+                <h3 class="product-name">Khalis Dodh (Milk)</h3>
+                <p class="product-price">Rs. <span id="milkPrice">220</span> / Liter</p>
+                <a href="#" class="order-btn" onclick="sendWhatsApp('Dodh')">Order on WhatsApp</a>
+            </div>
+
+            <!-- Yogurt Card -->
+            <div class="product-card">
+                <div class="product-icon">🥣</div>
+                <h3 class="product-name">Meetha aur Saada Dahi</h3>
+                <p class="product-price">Rs. <span id="yoghurtPrice">260</span> / KG</p>
+                <a href="#" class="order-btn" onclick="sendWhatsApp('Dahi')">Order on WhatsApp</a>
+            </div>
+
+            <!-- Ghee Card -->
+            <div class="product-card">
+                <div class="product-icon">🧈</div>
+                <h3 class="product-name">Desi Ghee</h3>
+                <p class="product-price">Rs. <span id="gheePrice">2400</span> / KG</p>
+                <a href="#" class="order-btn" onclick="sendWhatsApp('Desi Ghee')">Order on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Khalis Dairy Shop. All Rights Reserved.</p>
+        <a href="admin.html" class="admin-link">Manage Website (Admin)</a>
+    </footer>
+
+    <script>
+        // Load settings from LocalStorage
+        function loadSettings() {
+            const shopName = localStorage.getItem('shopName') || 'Khalis Dairy Shop';
+            const timings = localStorage.getItem('shopTimings') || 'Subah 6:00 baje se Raat 10:00 baje tak';
+            const milkPrice = localStorage.getItem('milkPrice') || '220';
+            const yoghurtPrice = localStorage.getItem('yoghurtPrice') || '260';
+            const gheePrice = localStorage.getItem('gheePrice') || '2400';
+
+            document.getElementById('shopNameDisplay').innerText = shopName;
+            document.getElementById('timingDisplay').innerText = "Shop Timings: " + timings;
+            document.getElementById('milkPrice').innerText = milkPrice;
+            document.getElementById('yoghurtPrice').innerText = yoghurtPrice;
+            document.getElementById('gheePrice').innerText = gheePrice;
+        }
+
+        function sendWhatsApp(product) {
+            const phoneNumber = localStorage.getItem('whatsappNumber') || '923000000000'; // Default number
+            const message = encodeURIComponent(`Assalam-o-Alaikum, mujhe aap ki website se ${product} order karna hai. Meharbani farma kar details share karein.`);
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        window.onload = loadSettings;
+    </script>
+</body>
+</html>
