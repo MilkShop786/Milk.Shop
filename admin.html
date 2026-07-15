@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Khalis Dairy</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f3f4f6;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #374151;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #111827;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        /* Login Form Popup styling */
+        #loginOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Prompt -->
+    <div id="loginOverlay">
+        <div class="card" style="width: 100%; max-width: 400px; margin: 0 15px;">
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label for="adminPassInput">Password Likhein:</label>
+                <input type="password" id="adminPassInput" placeholder="Password daalein...">
+            </div>
+            <button onclick="checkPassword()">Login</button>
+            <p style="text-align: center; margin-top: 10px; font-size: 0.85rem; color: #6b7280;">Default: admin123</p>
+        </div>
+    </div>
+
+    <!-- Main Admin Dashboard -->
+    <div class="card" id="adminDashboard" style="display: none;">
+        <h2>Admin Control Panel</h2>
+        
+        <form id="adminForm" onsubmit="saveSettings(event)">
+            <div class="form-group">
+                <label for="shopName">Shop Ka Naam (Shop Name):</label>
+                <input type="text" id="shopName">
+            </div>
+
+            <div class="form-group">
+                <label for="shopTimings">Shop Ke Oqaat (Timings):</label>
+                <input type="text" id="shopTimings">
+            </div>
+
+            <div class="form-group">
+                <label for="whatsappNumber">Order lene ke liye WhatsApp Number (Format: 923xxxxxxxxx):</label>
+                <input type="text" id="whatsappNumber">
+            </div>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e5e7eb;">
+            <h3 style="margin-bottom: 15px; color: var(--primary);">Rates Tabdeel Karein (Rs)</h3>
+
+            <div class="form-group">
+                <label for="milkPriceInput">Dodh Ki Qeemat (per Liter):</label>
+                <input type="number" id="milkPriceInput">
+            </div>
+
+            <div class="form-group">
+                <label for="yoghurtPriceInput">Dahi Ki Qeemat (per KG):</label>
+                <input type="number" id="yoghurtPriceInput">
+            </div>
+
+            <div class="form-group">
+                <label for="gheePriceInput">Desi Ghee Ki Qeemat (per KG):</label>
+                <input type="number" id="gheePriceInput">
+            </div>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e5e7eb;">
+            <h3 style="margin-bottom: 15px; color: var(--danger);">Admin Security</h3>
+
+            <div class="form-group">
+                <label for="newPassword">Naya Password (Optional):</label>
+                <input type="password" id="newPassword" placeholder="Naya password likhein agar tabdeel karna ho">
+            </div>
+
+            <button type="submit" style="background-color: var(--success);">Tabdeeli Save Karein</button>
+        </form>
+
+        <div class="nav-links">
+            <a href="index.html">← Go to Main Website</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+
+    <script>
+        // Password Verification
+        function checkPassword() {
+            const enteredPass = document.getElementById('adminPassInput').value;
+            const correctPass = localStorage.getItem('adminPassword') || 'admin123'; // Default password is admin123
+
+            if(enteredPass === correctPass) {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                populateFields();
+            } else {
+                alert('Ghalat Password! Dobara koshish karein.');
+            }
+        }
+
+        // Fill existing values in fields
+        function populateFields() {
+            document.getElementById('shopName').value = localStorage.getItem('shopName') || 'Khalis Dairy Shop';
+            document.getElementById('shopTimings').value = localStorage.getItem('shopTimings') || 'Subah 6:00 baje se Raat 10:00 baje tak';
+            document.getElementById('whatsappNumber').value = localStorage.getItem('whatsappNumber') || '923000000000';
+            document.getElementById('milkPriceInput').value = localStorage.getItem('milkPrice') || '220';
+            document.getElementById('yoghurtPriceInput').value = localStorage.getItem('yoghurtPrice') || '260';
+            document.getElementById('gheePriceInput').value = localStorage.getItem('gheePrice') || '2400';
+        }
+
+        // Save Changes to LocalStorage
+        function saveSettings(e) {
+            e.preventDefault();
+            
+            localStorage.setItem('shopName', document.getElementById('shopName').value);
+            localStorage.setItem('shopTimings', document.getElementById('shopTimings').value);
+            localStorage.setItem('whatsappNumber', document.getElementById('whatsappNumber').value);
+            localStorage.setItem('milkPrice', document.getElementById('milkPriceInput').value);
+            localStorage.setItem('yoghurtPrice', document.getElementById('yoghurtPriceInput').value);
+            localStorage.setItem('gheePrice', document.getElementById('gheePriceInput').value);
+
+            // If a new password is typed
+            const newPass = document.getElementById('newPassword').value;
+            if(newPass.trim() !== '') {
+                localStorage.setItem('adminPassword', newPass);
+                alert('Aap ki settings aur Naya Password kamyabi se save ho chuka hai!');
+            } else {
+                alert('Aap ki settings save ho chuki hain!');
+            }
+
+            window.location.reload();
+        }
+
+        function logout() {
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
